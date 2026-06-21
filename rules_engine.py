@@ -1020,19 +1020,29 @@ class RulesEngine:
     def _compliance(scenario_type: str) -> list[dict[str, str]]:
         controls = [
             {
-                "framework": "NIST",
+                "framework": "NIST SP 800-53",
                 "control": "SI-4",
-                "impact": "Continuous monitoring captured a resource that periodic scanning could miss.",
+                "impact": "Continuous monitoring captured a resource that periodic scanning could miss (Continuous System Monitoring).",
             },
             {
-                "framework": "NIST",
+                "framework": "NIST SP 800-53",
                 "control": "CM-8",
-                "impact": "Ephemeral workload was added to the asset inventory at creation time.",
+                "impact": "Ephemeral workload was added to the asset inventory at creation time (Information System Component Inventory).",
+            },
+            {
+                "framework": "NIST SP 800-53",
+                "control": "IR-4",
+                "impact": "Correlated incident detection, automatic containment rules, and logging address Incident Handling requirements.",
             },
             {
                 "framework": "CIS Kubernetes",
-                "control": "5.2",
-                "impact": "Pod Security Standards and workload privilege were evaluated.",
+                "control": "5.2 / RBAC",
+                "impact": "Enforcement of Pod Security Standards, service account namespaces, and workload privileges.",
+            },
+            {
+                "framework": "CIS Cloud Provider",
+                "control": "IAM / SG",
+                "impact": "Verification of temporary AssumeRole session TTL limits and source network security groups.",
             },
         ]
         if scenario_type in {"data_exfil", "credential_abuse", "backdoor", "iam_abuse", "insider_activity"}:
@@ -1043,15 +1053,19 @@ class RulesEngine:
                     "impact": "Technical measures prevented unauthorized access to systems or personal data.",
                 }
             )
-        if scenario_type in {"cicd_compromise", "spot_hijack", "iam_abuse"}:
+        
+        mitre_mappings = {
+            "cicd_compromise": "T1190 / T1078",
+            "spot_hijack": "T1578 / T1496",
+            "iam_abuse": "T1078 / T1548",
+            "miner": "T1496",
+            "data_exfil": "T1190 / T1020",
+        }
+        if scenario_type in mitre_mappings:
             controls.append(
                 {
                     "framework": "MITRE ATT&CK",
-                    "control": {
-                        "cicd_compromise": "T1078 / T1190",
-                        "spot_hijack": "T1496",
-                        "iam_abuse": "T1078 / T1548",
-                    }[scenario_type],
+                    "control": mitre_mappings[scenario_type],
                     "impact": "Attack technique mapped and contained before lateral movement was achieved.",
                 }
             )
