@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050913">
+  <title>Phantom Shield - Threat Graph</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1.0.2">
+</head>
+<body>
+  <!-- CRITICAL WARNING BANNER -->
+  <div id="critical-banner" class="critical-banner">
+    <small>🚨 CRITICAL INCIDENT DETECTED</small>
+    <strong id="banner-text">ATTACK SIGNATURE MATCH</strong>
+  </div>
+
+  <!-- BACKGROUND EFFECTS -->
+  <div class="noise"></div>
+  <div class="scanline"></div>
+
+  <!-- GLOBAL SIDEBAR -->
+  <nav class="global-sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 42 42">
+          <path d="M21 3 36 9v10c0 9.4-5.8 16.1-15 20C11.8 35.1 6 28.4 6 19V9l15-6Z" fill="none" stroke="#39a7ff" stroke-width="1.5"></path>
+          <path d="m14.5 21 4 4 9-10" fill="none" stroke="#42f5a7" stroke-width="2.5"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>PHANTOM<span>_SHIELD</span></h1>
+        <small>SOC PLATFORM</small>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><button data-page="page-mission" class="nav-btn brief-btn">MISSION BRIEF<span class="brief-badge"></span></button></li>
+      <li><button data-page="page-command-center" class="nav-btn active">COMMAND CENTER</button></li>
+      <li><button data-page="page-incidents" class="nav-btn">INCIDENTS</button></li>
+      <li><button data-page="page-identities" class="nav-btn">IDENTITIES</button></li>
+      <li><button data-page="page-ephemeral" class="nav-btn">EPHEMERAL ASSETS</button></li>
+      <li><button data-page="page-vault" class="nav-btn">FORENSIC VAULT</button></li>
+      <li><button data-page="page-compliance" class="nav-btn">COMPLIANCE</button></li>
+      <li class="nav-divider"></li>
+      <li><button data-page="page-executive" class="nav-btn">EXECUTIVE VIEW</button></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="clock" id="clock">00:00:00 UTC</div>
+      <a href="architecture.html" target="_blank" rel="noopener" style="display: block; margin-top: 12px; text-align: center; font: 700 10px var(--mono); letter-spacing: 0.15em; color: var(--muted); text-decoration: none; text-transform: uppercase; transition: color 0.2s;" onmouseover="this.style.color='var(--blue)'" onmouseout="this.style.color='var(--muted)'">⬡ ARCHITECTURE DIAGRAM</a>
+    </div>
+  </nav>
+
+  <!-- LIGHTWEIGHT INCIDENT DRAWER (New Enrichment) -->
+  <div id="incident-modal" class="incident-drawer glass-panel">
+    <div class="drawer-header">
+      <span class="drawer-badge">THREAT DETECTED</span>
+      <button class="drawer-close" id="modal-close">✕</button>
+    </div>
+    <div class="drawer-body">
+      <h3 id="drawer-title">Simulated Attack</h3>
+      <div class="drawer-metrics">
+        <div class="metric"><small>RISK</small><strong id="drawer-risk" class="alert">98.5</strong></div>
+        <div class="metric"><small>MITRE</small><strong id="drawer-mitre">T1078</strong></div>
+        <div class="metric"><small>TARGET</small><strong id="drawer-namespace">production</strong></div>
+        <div class="metric"><small>IDENTITY</small><strong id="drawer-identity">svc-unknown</strong></div>
+      </div>
+      <div class="drawer-confidence">
+        <small>ML CONFIDENCE</small>
+        <div class="confidence-bar"><div class="fill"></div></div>
+      </div>
+    </div>
+    <button class="drawer-investigate" id="drawer-investigate">INVESTIGATE INCIDENT →</button>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="content-area">
+
+    <!-- PAGE 0: MISSION BRIEF (Project Overview Page) -->
+    <div id="page-mission" class="page-view inner-page">
+      <div class="page-header">
+        <h2>MISSION BRIEF: PHANTOM SHIELD</h2>
+        <p>Continuous Governance and Risk Management for Ephemeral Cloud Resources.</p>
+      </div>
+      
+      <div class="mission-card highlight" style="margin-bottom: 30px;">
+        <h3>The Hackathon Challenge</h3>
+        <p><strong>Problem Statement:</strong> Ephemeral cloud resources (CI/CD pipelines, spot instances, autoscaled containers) exist for only minutes to hours—but attackers can compromise them in seconds. Traditional security controls (quarterly audits, daily syncs) fail to detect this transient risk.</p>
+        <p><strong>Our Solution:</strong> Phantom Shield provides a continuous governance engine that maps real-time Kubernetes topology, tracks identities and service accounts, and correlates alerts to isolate compromised resources immediately.</p>
+      </div>
+
+      <div class="mission-grid">
+        <div class="mission-card">
+          <h3>Simulation Scenario 1: CI/CD Compromise</h3>
+          <p><strong>The Threat:</strong> An attacker compromises a temporary CI/CD service account, spinning up spot instances to mine cryptocurrency at 3 AM. The runner terminates before the next morning shift.</p>
+          <p><strong>Remediation:</strong> Automatically quarantines the malicious image, revokes temporary tokens, and captures details in the Forensic Vault.</p>
+          <div class="mt-3">
+            <span class="mission-tag">MITRE T1078</span>
+            <span class="mission-tag">NIST AC-2</span>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <h3>Simulation Scenario 2: Spot VM Hijack</h3>
+          <p><strong>The Threat:</strong> An attacker exploits an exposed endpoint on a debug pod to execute arbitrary code and hijack autoscaled GPU spot workloads for unauthorized compute jobs.</p>
+          <p><strong>Remediation:</strong> Detects anomaly via compute churn spikes, isolates the network boundary, and terminates the spot instance.</p>
+          <div class="mt-3">
+            <span class="mission-tag">MITRE T1496</span>
+            <span class="mission-tag">CIS K8s 5.1.4</span>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <h3>Simulation Scenario 3: IAM Session Abuse</h3>
+          <p><strong>The Threat:</strong> A developer creates a temporary session with high-privilege credentials that are exfiltrated and abused for broad data extraction.</p>
+          <p><strong>Remediation:</strong> Flags impossible travel, immediately revokes the active AWS session keys, and alerts the SOC operator.</p>
+          <div class="mt-3">
+            <span class="mission-tag">MITRE T1078</span>
+            <span class="mission-tag">NIST SI-4</span>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <h3>Interactive 3D Threat Graph Legend</h3>
+          <p>Use the <strong>Command Center</strong> to interact with the simulated environment:</p>
+          <p>• <strong>Inner Fusion Core:</strong> Represents the K8s API server control plane.</p>
+          <p>• <strong>Concentric Rings:</strong> Represents namespaces (kube-system, production, staging, development, default).</p>
+          <p>• <strong>Computing Towers:</strong> Represents host worker nodes running workloads.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 1: COMMAND CENTER (Pure CSS Grid Layout) -->
+    <div id="page-command-center" class="page-view active command-center-layout">
+      <div id="dashboard-grid">
+        
+        <!-- HEADER / KPI BAR -->
+        <header class="grid-header glass-panel">
+          <div class="system-item"><small>EPHEMERAL ASSETS</small><strong id="top-ephemeral">32</strong></div>
+          <div class="system-item"><small>ACTIVE SESSIONS</small><strong id="top-sessions">8</strong></div>
+          <div class="system-item" title="Correlated telemetry events contributing to this incident"><small>CORRELATED INCIDENTS</small><strong id="top-incidents" class="alert-text">0</strong></div>
+          <div class="system-item highlight"><small>NOISE REDUCTION</small><strong id="top-reduction" class="success-text">98%</strong></div>
+          <button id="btn-project-info" class="info-btn-cc" title="Project Mission Details">i</button>
+        </header>
+
+        <!-- LEFT: Identity Panel -->
+        <aside class="grid-left glass-panel">
+          <div class="panel-heading">
+            <span>ID</span><div><small>BEHAVIORAL</small><h3>IDENTITY RISK</h3></div>
+          </div>
+          <div class="identity-stats mt-3">
+            <div class="id-stat"><small>TRUST SCORE</small><strong class="success-text" id="id-trust">92/100</strong></div>
+            <div class="id-stat"><small>PRIVILEGE SCORE</small><strong class="warning-text" id="id-priv">65/100</strong></div>
+          </div>
+          <div class="section-label mt-3">TOP RISK IDENTITIES</div>
+          <ul class="identity-list small-list">
+            <li>
+              <div class="id-avatar red"></div>
+              <div class="id-info"><strong>AssumeRole:Session-991</strong><small>Risk: 98 | Temporary</small></div>
+            </li>
+            <li>
+              <div class="id-avatar orange"></div>
+              <div class="id-info"><strong>iam-role:github-actions</strong><small>Risk: 84 | Pipeline</small></div>
+            </li>
+            <li>
+              <div class="id-avatar blue"></div>
+              <div class="id-info"><strong>system:ci:release-bot</strong><small>Risk: 12 | Trusted</small></div>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- CENTER: Dedicated Visualization Viewport -->
+        <div class="grid-center" id="graph-wrapper">
+          <!-- Dark gradient masks for edges -->
+          <div class="graph-mask left"></div>
+          <div class="graph-mask right"></div>
+
+          <!-- HUD OVERLAY (Cinematic Storytelling) -->
+          <div id="hud-overlay" class="hud-overlay">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 0, 85, 0.2); padding-bottom: 10px;">
+              <h3 id="hud-title" style="margin: 0; line-height: 1;">ATTACK STORY</h3>
+              <button id="hud-close" class="drawer-close" style="font-size: 22px; color: var(--muted); cursor: pointer; transition: color 0.2s; border: none; background: none; outline: none; padding: 0;">✕</button>
+            </div>
+            <div id="hud-chain" class="hud-chain"></div>
+            <div id="hud-timeline" class="hud-timeline"></div>
+            <p id="hud-narrative">Waiting for data...</p>
+            <div class="remediation">
+              <small style="color:var(--red); font: 700 12px var(--mono); margin-bottom: 10px; display:block;">AUTOMATED REMEDIATION TRIGGERED</small>
+              <ul id="hud-remediation"></ul>
+            </div>
+          </div>
+          
+          <!-- CENTRAL 3D GRAPH -->
+          <div id="graph-container" class="graph-container active">
+            <div id="graph-status-chip" class="graph-status-chip">NORMAL</div>
+            <div id="fallback-cluster" aria-hidden="true"></div>
+            <canvas id="cluster-canvas"></canvas>
+            <div class="node-tooltip" id="node-tooltip">
+              <small>ASSET</small>
+              <strong id="tooltip-name">api-gateway</strong>
+              <span id="tooltip-meta">Risk: 12</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Incident Feed -->
+        <aside class="grid-right glass-panel">
+          <div class="panel-heading">
+            <span>RX</span><div><small>ML CORRELATION</small><h3>INCIDENT FEED</h3></div>
+          </div>
+          <div id="alerts-feed" class="alerts-feed" aria-live="polite">
+            <div id="feed-empty" class="feed-empty">
+              Monitoring telemetry streams...<br>No active threats detected.
+            </div>
+          </div>
+          
+          <!-- Namespace Health Panel -->
+          <div class="correlation-summary mt-4" id="namespace-health-panel" style="padding: 12px; background: #111522; border: 1px solid var(--line); border-radius: var(--radius);">
+            <small style="font: 700 10px var(--mono); color: var(--muted); letter-spacing: 0.15em; display: block; margin-bottom: 10px; text-transform: uppercase;">NAMESPACE HEALTH</small>
+            <div class="ns-health-list" style="display: flex; flex-direction: column; gap: 8px;">
+              <div id="ns-health-kube-system" style="display: flex; justify-content: space-between; align-items: center; font: 700 11px var(--mono); color: #fff;">
+                <span>KUBE-SYSTEM</span><span style="color: var(--green);">● HEALTHY</span>
+              </div>
+              <div id="ns-health-production" style="display: flex; justify-content: space-between; align-items: center; font: 700 11px var(--mono); color: #fff;">
+                <span>PRODUCTION</span><span style="color: var(--green);">● HEALTHY</span>
+              </div>
+              <div id="ns-health-staging" style="display: flex; justify-content: space-between; align-items: center; font: 700 11px var(--mono); color: #fff;">
+                <span>STAGING</span><span style="color: var(--green);">● HEALTHY</span>
+              </div>
+              <div id="ns-health-development" style="display: flex; justify-content: space-between; align-items: center; font: 700 11px var(--mono); color: #fff;">
+                <span>DEVELOPMENT</span><span style="color: var(--green);">● HEALTHY</span>
+              </div>
+              <div id="ns-health-default" style="display: flex; justify-content: space-between; align-items: center; font: 700 11px var(--mono); color: #fff;">
+                <span>DEFAULT</span><span style="color: var(--green);">● HEALTHY</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- BOTTOM CONTROL BAR -->
+        <footer class="grid-footer glass-panel">
+          <div class="simulation-controls">
+            <button id="btn-story" class="demo-btn" onclick="window.dashboard.runAttackStory()">▶ RUN ATTACK STORY</button>
+            <div class="divider-vertical"></div>
+            <button id="btn-cicd" class="scenario attack" data-simulate="cicd_compromise" onclick="runCiCdCompromise()"><span class="scenario-icon">☠</span><span><small>INJECT</small><strong>CI/CD COMPROMISE</strong></span></button>
+            <button id="btn-spot" class="scenario critical" data-simulate="spot_hijack" onclick="runSpotHijack()"><span class="scenario-icon">⚡</span><span><small>INJECT</small><strong>SPOT HIJACK</strong></span></button>
+            <button id="btn-iam" class="scenario exfil" data-simulate="iam_abuse" onclick="runIamAbuse()"><span class="scenario-icon">🔑</span><span><small>INJECT</small><strong>IAM ABUSE</strong></span></button>
+            <button class="reset-button" id="reset-button" onclick="window.dashboard.reset()"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"></path></svg></button>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+
+    <!-- PAGE 2: INCIDENT INVESTIGATOR -->
+    <div id="page-incidents" class="page-view inner-page">
+      <div class="page-header">
+        <h2>INCIDENT INVESTIGATOR &amp; CONTAINMENT</h2>
+        <p>Detailed triage mapping, forensic timeline reconstruction, and automated threat containment controls.</p>
+      </div>
+
+      <div id="inv-empty" class="empty-state">
+        Select an incident from the Command Center alert feed to begin triage.
+      </div>
+
+      <div id="inv-content" class="incident-workspace hidden">
+        <!-- Unified Header Status Bar -->
+        <div class="workspace-header-bar">
+          <div class="header-status-item">
+            <small>INCIDENT STATUS</small>
+            <h3 id="inv-title">ACTIVE INCIDENT</h3>
+          </div>
+          <div class="header-status-item">
+            <small>RISK SCORE</small>
+            <span class="badge badge-risk" id="inv-risk">--</span>
+          </div>
+          <div class="header-status-item">
+            <small>CORRELATED TELEMETRY</small>
+            <strong id="inv-correlated">--</strong>
+          </div>
+          <div class="header-status-item">
+            <small>ML CONFIDENCE</small>
+            <strong id="inv-confidence">--</strong>
+          </div>
+          <div class="header-status-item">
+            <small>TARGET NAMESPACE</small>
+            <span class="badge badge-namespace" id="inv-namespace">--</span>
+          </div>
+        </div>
+
+        <!-- 3-Pane Analyst Workspace Grid -->
+        <div class="workspace-grid">
+          <!-- Column 1: Timeline & MITRE -->
+          <div class="workspace-panel timeline-panel">
+            <div class="panel-header"><h3>ATTACK TIMELINE</h3></div>
+            <div class="panel-body">
+              <div class="vertical-timeline" id="inv-timeline"></div>
+              <div class="section-divider"></div>
+              <small class="section-label">MITRE &amp; COMPLIANCE MAPPINGS</small>
+              <div class="mitre-tags" id="inv-mitre"></div>
+            </div>
+          </div>
+
+          <!-- Column 2: Attack Path & Containment Console -->
+          <div class="workspace-panel containment-panel">
+            <div class="panel-header"><h3>CONTAINMENT ENGINE</h3></div>
+            <div class="panel-body">
+              <small class="section-label">ATTACK PATH VISUALIZATION</small>
+              <div class="attack-path-container">
+                <div class="attack-path-viz" id="inv-attack-path"></div>
+              </div>
+              <div class="section-divider"></div>
+              <small class="section-label">AUTOMATED ACTIONS LOG</small>
+              <div class="containment-console-terminal">
+                <div class="console-header">
+                  <span class="terminal-dot"></span>
+                  <span class="terminal-dot"></span>
+                  <span class="terminal-dot"></span>
+                  <span class="terminal-title">Remediation Engine Console</span>
+                </div>
+                <pre class="console-pre"><code>[INFO] Initializing quarantine sequence...
+[CMD]  kubectl get pods -n target-namespace
+[CMD]  kubectl label pod -n target-namespace quarantine=true
+<span class="highlight">[SUCCESS] Workload isolated via Kube-Proxy network policy.</span>
+[CMD]  aws iam deactivate-temporary-tokens --user-role ...
+<span class="highlight">[SUCCESS] Associated temporary cloud credentials revoked.</span>
+[INFO] Dumped container core snapshot &amp; logs.
+[INFO] Incident status set to RESOLVED (100% confidence).</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: AI Analysis & Evidence -->
+          <div class="workspace-panel analysis-panel">
+            <div class="panel-header"><h3>AI INCIDENT TRIAGE</h3></div>
+            <div class="panel-body">
+              <div class="ai-narrative-container">
+                <div class="ai-speech-bubble">
+                  <p id="inv-narrative">Waiting for data...</p>
+                </div>
+              </div>
+              <div class="section-divider"></div>
+              <small class="section-label">AUTOMATED REMEDIATION PROTOCOLS</small>
+              <ul class="remediation-steps-list">
+                <li>Pod network boundary locked (ingress/egress prohibited).</li>
+                <li>Pod state and environment logs captured to Forensic Vault.</li>
+                <li>Active STS sessions revoked at Cloud IAM Provider endpoint.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: IDENTITY INTELLIGENCE -->
+    <div id="page-identities" class="page-view inner-page">
+      <div class="page-header">
+        <h2>IDENTITY INTELLIGENCE</h2>
+        <p>Continuous monitoring of temporary sessions, assumed roles, and service accounts.</p>
+      </div>
+      <div class="grid-layout-3-col">
+        <div class="content-panel">
+          <div class="panel-heading"><h3>TOP RISK IDENTITIES</h3></div>
+          <ul class="identity-list">
+            <li><div class="id-avatar red"></div><div class="id-info"><strong>AssumeRole:Session-991</strong><small>Risk: 98 | 14m TTL</small></div></li>
+            <li><div id="id-github-actions-avatar" class="id-avatar orange"></div><div class="id-info"><strong>iam-role:github-actions</strong><small id="id-github-actions-risk">Risk: 84 | 8m TTL</small></div></li>
+            <li><div class="id-avatar yellow"></div><div class="id-info"><strong>system:anonymous</strong><small>Risk: 62 | 120m TTL</small></div></li>
+            <li><div class="id-avatar blue"></div><div class="id-info"><strong>ci-release-bot</strong><small>Risk: 12 | Trusted</small></div></li>
+          </ul>
+        </div>
+        <div class="content-panel col-span-2">
+          <div class="panel-heading"><h3>SESSION RISK METRICS</h3></div>
+          <div class="threat-stats">
+            <div><small>AVG TRUST SCORE</small><strong class="success-text">92/100</strong></div>
+            <div><small>AVG PRIVILEGE SCORE</small><strong class="warning-text">65/100</strong></div>
+            <div><small>ACTIVE TEMP SESSIONS</small><strong id="id-active-sessions">14</strong></div>
+          </div>
+
+          <!-- Trust Score Trend (New Enrichment) -->
+          <div class="incident-section mt-4">
+            <small class="section-label">FLEET TRUST SCORE TREND (24H)</small>
+            <div class="sparkline-container mt-2">
+              <div class="spark-bar" style="height: 60%"></div>
+              <div class="spark-bar" style="height: 65%"></div>
+              <div class="spark-bar" style="height: 55%"></div>
+              <div class="spark-bar" style="height: 70%"></div>
+              <div class="spark-bar" style="height: 80%"></div>
+              <div class="spark-bar" style="height: 85%"></div>
+              <div class="spark-bar" style="height: 90%"></div>
+              <div class="spark-bar" style="height: 95%"></div>
+              <div class="spark-bar" style="height: 92%"></div>
+              <div class="spark-bar alert" style="height: 30%"></div>
+              <div class="spark-bar" style="height: 88%"></div>
+              <div class="spark-bar" style="height: 92%"></div>
+            </div>
+            <p class="text-body mt-2"><small>Significant trust drop detected at 14:01 UTC correlating with anomaly.</small></p>
+          </div>
+
+          <div class="incident-section mt-4">
+            <small class="section-label">IDENTITY GRAPH MAPPING</small>
+            <div class="mock-graph">
+              <div class="node">User: Contractor-1</div>
+              <div class="line">→</div>
+              <div class="node alert">AssumeRole: GPU-Spot</div>
+              <div class="line">→</div>
+              <div class="node">Pod: gpu-spot-worker</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: EPHEMERAL ASSETS -->
+    <div id="page-ephemeral" class="page-view inner-page">
+      <div class="page-header">
+        <h2>EPHEMERAL ASSET INVENTORY</h2>
+        <p>Real-time visibility into short-lived workloads, spot instances, and CI/CD pipelines.</p>
+      </div>
+
+      <!-- TTL Distribution Widget (New Enrichment) -->
+      <div class="grid-layout-3-col" style="margin-bottom: 40px;">
+        <div class="content-panel col-span-2">
+          <div class="panel-heading"><h3>ASSET TTL DISTRIBUTION</h3></div>
+          <div class="ttl-distribution" style="padding: 10px;">
+            <canvas id="ttlChart" style="max-height: 250px; width: 100%;"></canvas>
+          </div>
+        </div>
+        <div class="content-panel">
+          <div class="panel-heading"><h3>EPHEMERAL CHURN</h3></div>
+          <div class="threat-stats">
+            <div><small>SPAWNED (1H)</small><strong id="id-spawned-metric">142</strong></div>
+            <div><small>DESTROYED (1H)</small><strong id="id-destroyed-metric">138</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THRESHOLD SLIDER PANEL -->
+      <div class="content-panel full-width" style="margin-bottom: 30px;">
+        <div class="panel-heading">
+          <span>⚙</span>
+          <div><small>CONFIGURABLE RULE ENGINE</small><h3>EPHEMERAL THRESHOLD</h3></div>
+        </div>
+        <div style="padding: 16px 20px;">
+          <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 12px;">
+            <small style="font: 700 11px var(--mono); color: var(--muted); letter-spacing: 0.15em; white-space: nowrap; text-transform: uppercase;">Detection Window</small>
+            <div style="flex: 1;">
+              <input
+                id="threshold-slider"
+                type="range"
+                min="1"
+                max="120"
+                value="60"
+                step="1"
+                class="tuner-range"
+                oninput="document.getElementById('threshold-display').textContent = this.value + ' min'"
+                onchange="window.dashboard?.updateThreshold(this.value)"
+                aria-label="Ephemeral detection threshold in minutes"
+              >
+            </div>
+            <span id="threshold-display" style="font: 700 16px var(--mono); color: var(--blue); min-width: 70px; text-align: right;">60 min</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-top: 2px;">
+            <small style="font: 700 9px var(--mono); color: var(--muted); text-transform: uppercase;">1 min — High Sensitivity</small>
+            <small style="font: 700 9px var(--mono); color: var(--muted); text-transform: uppercase;">120 min — Low Sensitivity</small>
+          </div>
+          <p style="margin-top: 12px; font: 400 13px var(--sans); color: var(--muted); line-height: 1.5;">
+            Resources with a planned lifespan <strong style="color: var(--text);">shorter than this threshold</strong> are flagged as ephemeral. 
+            Lowering the threshold increases sensitivity to very short-lived workloads. 
+            Current backend threshold: <span id="threshold-backend-badge" style="color: var(--blue); font-family: var(--mono); font-weight: 700;">60 min</span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="content-panel full-width">
+        <table class="enterprise-table">
+          <thead>
+            <tr>
+              <th>ASSET NAME</th>
+              <th>NAMESPACE</th>
+              <th>OWNER IDENTITY</th>
+              <th>TYPE</th>
+              <th>TTL</th>
+              <th>RISK</th>
+            </tr>
+          </thead>
+          <tbody id="ephemeral-table-body">
+            <tr><td>actions-runner-x99 <span id="id-runner-badge"></span></td><td>ci-cd-system</td><td>github-actions</td><td>Container</td><td id="id-runner-status">8m</td><td id="id-runner-risk" class="alert-text">95</td></tr>
+            <tr><td>gpu-spot-worker</td><td>batch-processing</td><td>contractor-1</td><td>Spot VM</td><td>55m</td><td class="alert-text">85</td></tr>
+            <tr><td>session-manager-pod</td><td>kube-system</td><td>Session-991</td><td>Pod</td><td>14m</td><td class="alert-text">98</td></tr>
+            <tr><td>release-api-049</td><td>staging</td><td>ci-release-bot</td><td>Pod</td><td>12m</td><td class="success-text">12</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAGE 5: FORENSIC VAULT -->
+    <div id="page-vault" class="page-view inner-page">
+      <div class="page-header">
+        <h2>FORENSIC EVIDENCE VAULT</h2>
+        <p>Immutable snapshots of neutralized ephemeral assets and their identities.</p>
+      </div>
+      <div class="grid-layout-2-col">
+        <div class="content-panel full-width">
+          <div class="panel-heading"><h3>CAPTURED EVIDENCE</h3></div>
+          <div id="vault-empty" class="empty-state">Select an incident to view vault contents.</div>
+          <div id="vault-content" class="hidden">
+            <div class="evidence-card">
+              <small>VAULT ID</small>
+              <strong id="vault-id">VLT-000</strong>
+            </div>
+            <!-- Ensured `<details>` tags do not have the `open` attribute by default -->
+            <details class="evidence-accordion mt-4">
+              <summary>POD METADATA (FROZEN YAML)</summary>
+              <pre><code id="vault-yaml"></code></pre>
+            </details>
+            <details class="evidence-accordion mt-4">
+              <summary>IAM SESSION METADATA</summary>
+              <pre><code id="vault-iam"></code></pre>
+            </details>
+            <details class="evidence-accordion mt-4">
+              <summary>AUDIT LOGS</summary>
+              <pre><code>Action: AssumeRole
+Time: 14:01 UTC
+Status: Success</code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 6: COMPLIANCE -->
+    <div id="page-compliance" class="page-view inner-page">
+      <div class="page-header">
+        <h2>COMPLIANCE CENTER</h2>
+        <p>Real-time governance mapping for ephemeral environments.</p>
+      </div>
+      <div class="grid-layout-3-col">
+        <div class="content-panel">
+          <div class="panel-heading"><h3>FRAMEWORK HEALTH</h3></div>
+          <div class="compliance-bars">
+            <div><span>NIST CM-8</span><div class="bar"><div id="comp-nist-cm8-bar" class="fill green" style="width: 100%"></div></div></div>
+            <div><span>NIST SI-4</span><div class="bar"><div class="fill green" style="width: 100%"></div></div></div>
+            <div><span>CIS K8S</span><div class="bar"><div class="fill yellow" style="width: 85%"></div></div></div>
+            <div><span>GDPR Art 32</span><div class="bar"><div class="fill green" style="width: 100%"></div></div></div>
+          </div>
+        </div>
+        <div class="content-panel col-span-2">
+          <div class="panel-heading"><h3>RECENT VIOLATIONS PREVENTED</h3></div>
+          <!-- Mapped Controls Enrichment -->
+          <table class="enterprise-table">
+            <thead>
+              <tr>
+                <th>FRAMEWORK & CONTROL</th>
+                <th>MAPPING DESC</th>
+                <th>IMPACT PREVENTED</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag mitre">MITRE T1496</span></td>
+                <td>Resource Hijacking</td>
+                <td>Cryptomining execution blocked via ML anomaly detection.</td>
+              </tr>
+              <tr>
+                <td><span class="tag mitre">MITRE T1078</span></td>
+                <td>Valid Accounts Abuse</td>
+                <td>Temporary IAM Session revocation prevented lateral movement.</td>
+              </tr>
+              <tr>
+                <td><span id="comp-ac2-tag" class="tag">NIST AC-2</span></td>
+                <td>Account Management</td>
+                <td>Rogue temporary service account automatically quarantined.</td>
+              </tr>
+              <tr>
+                <td><span id="comp-cis514-tag" class="tag">CIS 5.1.4</span></td>
+                <td>Container Privileges</td>
+                <td>Blocked unauthorized privilege escalation attempt.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 7: EXECUTIVE VIEW -->
+    <div id="page-executive" class="page-view inner-page">
+      <div class="page-header">
+        <h2>EXECUTIVE DASHBOARD</h2>
+        <p>High-level security posture and platform value metrics.</p>
+      </div>
+      <div class="exec-grid">
+        <div class="exec-card"><h3>ASSETS MONITORED</h3><strong id="exec-monitored">14,204</strong></div>
+        <div class="exec-card"><h3>EPHEMERAL ASSETS</h3><strong id="exec-ephemeral-total">3,491</strong></div>
+        <div class="exec-card alert"><h3>HIGH RISK ASSETS</h3><strong id="exec-high-risk">12</strong></div>
+        <div class="exec-card"><h3>ALERT REDUCTION</h3><strong id="exec-alert-reduction" class="success-text">97.5%</strong></div>
+        
+        <!-- Financial Exposure Metrics Enrichment -->
+        <div class="exec-card wide alert">
+          <h3>FINANCIAL EXPOSURE PREVENTED</h3>
+          <strong id="exec-financial" class="large">$1.2M</strong>
+          <div class="exposure-metrics mt-4">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 10px 0;">
+              <span>Cryptomining Compute Costs</span><span>$450,000</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 10px 0;">
+              <span>Data Exfiltration Fines (GDPR)</span><span>$500,000</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 10px 0;">
+              <span>S3 Data Exfiltration Fines</span><span>$750,000</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Creation Spikes Widget (New Enrichment) -->
+        <div class="exec-card wide">
+          <h3>CREATION SPIKES (EVENTS PER MINUTE)</h3>
+          <div style="padding: 10px;">
+            <canvas id="burstChart" style="max-height: 250px; width: 100%;"></canvas>
+          </div>
+        </div>
+
+        <div class="exec-card wide">
+          <h3>COMPLIANCE STATUS</h3>
+          <p class="text-body">Continuous asset discovery (CM-8) and monitoring (SI-4) are operating at 100% coverage across all ephemeral workloads.</p>
+          <div class="compliance-bars mt-4">
+            <div><span>OVERALL POSTURE</span><div class="bar"><div class="fill green" style="width: 98%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="audio.js"></script>
+  <script src="effects.js"></script>
+  <!-- PROJECT INFO MODAL -->
+  <div id="project-info-modal" class="info-modal" style="display: none;">
+    <div class="info-modal-header">
+      <h3>Project Architecture & Details</h3>
+      <button id="project-info-close" class="info-modal-close">✕</button>
+    </div>
+    <div class="info-modal-body">
+      <p><strong>Phantom Shield</strong> is a real-time security dashboard designed for managing transient risk in ephemeral cloud-native environments.</p>
+      <p><strong>Key Design Principles:</strong></p>
+      <ul>
+        <li><strong>Dynamic 3D Cluster Topology:</strong> Visualizes Kubernetes namespaces and physical computing towers dynamically in a polished WebGL canvas.</li>
+        <li><strong>Continuous Discovery & Mapping:</strong> Tracks short-lived assets, service accounts, and IAM roles to monitor anomalous lifespans and behavior.</li>
+        <li><strong>Low-latency Threat Correlation:</strong> Integrates simulated security incidents directly with automated remediation pipelines.</li>
+      </ul>
+      <p><strong>Hackathon Track:</strong> Cloud Security Governance & Risk (Intermediate-Advanced)</p>
+    </div>
+  </div>
+
+  <script src="threejs-scene.js?v=1.0.2"></script>
+  <script src="app.js?v=1.0.2"></script>
+</body>
+</html>
